@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HANI ❤️ YONI — A Love Story</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #e8c477;
+    --dark: #080608;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg,#721a36,#280c1b);
+    border: 1px solid var(--gold);
+    padding: 12px 20px;
+    border-radius: 30px;
+    margin: 5px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #a83255;
+    box-shadow: 0 0 18px #c34c72;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* CINEMA OPENING */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background: radial-gradient(ellipse,#54182f,#160a12 55%,#020203);
+}
+
+.studio {
+    color: var(--gold);
+    letter-spacing: 7px;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.movie-title {
+    color: #f4d99b;
+    font-size: clamp(35px,9vw,85px);
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px #e7a45a,0 0 40px #a22b4a;
+    animation: titleReveal 3s ease both;
+}
+
+.movie-subtitle {
+    margin-top: 20px;
+    color: #e6c6d1;
+    letter-spacing: 4px;
+}
+
+.credit-line {
+    margin-top: 35px;
+    color: #b99b81;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.4);
+        filter: blur(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* ENVELOPE */
+
+#envelopeScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    background: radial-gradient(circle,#42152b,#100813 65%,#020203);
+}
+
+#envelopeScreen h2 {
+    color: var(--gold);
+    font-size: clamp(25px,6vw,45px);
+    margin-bottom: 15px;
+}
+
+#envelopeScreen p {
+    color: #e3bacb;
+    margin-bottom: 30px;
+}
+
+.envelope {
+    width: 190px;
+    height: 125px;
+    position: relative;
+    background: #7f183b;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 0 45px #bd3865;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 78px solid #c24b70;
+    transform-origin: top;
+    transition: transform .7s;
+    z-index: 2;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "❤️";
+    position: absolute;
+    top: 45px;
+    left: 77px;
+    font-size: 35px;
+}
+
+/* MOVIE */
+
+#movie {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top,#321323,#09070b 70%);
+    padding: 30px 15px 70px;
+    text-align: center;
+}
+
+.movie-heading {
+    color: var(--gold);
+    font-size: clamp(25px,6vw,45px);
+    margin: 30px 0 10px;
+}
+
+.movie-description {
+    color: #d5b2c1;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.screen-wrap {
+    max-width: 1150px;
+    margin: 20px auto;
+    background: black;
+    border: 1px solid #9d6a5d;
+    box-shadow: 0 0 35px #6c2848;
+    overflow: hidden;
+}
+
+.screen {
+    height: min(65vh,680px);
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+.scene-media {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: sceneZoom 7s ease both;
+}
+
+@keyframes sceneZoom {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+#sceneCaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 15px;
+    color: #fff0d0;
+    font-size: clamp(16px,3vw,25px);
+    text-shadow: 0 2px 10px black;
+    background: linear-gradient(transparent,rgba(0,0,0,.9));
+}
+
+#sceneCounter {
+    color: #d7b7c5;
+    margin: 15px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+#progressTrack {
+    max-width: 900px;
+    height: 3px;
+    margin: 15px auto;
+    background: #422132;
+}
+
+#progressBar {
+    width: 0;
+    height: 100%;
+    background: var(--gold);
+    transition: width .3s;
+}
+
+/* TRUE FULL-SCREEN PHOTO AND VIDEO */
+
+#screen:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    max-width: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#screen:fullscreen .scene-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: none;
+}
+
+#screen:fullscreen #sceneCaption {
+    display: none;
+}
+
+#screen:fullscreen video {
+    background: black;
+}
+
+#screen:fullscreen #emptyMessage {
+    color: white;
+}
+
+/* MUSIC */
+
+.music-box {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+    background: linear-gradient(135deg,#351528,#100a12);
+    border: 1px solid #8b526c;
+    border-radius: 12px;
+}
+
+.music-box h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+#songTitle {
+    color: #e6c5d1;
+    margin: 12px;
+}
+
+audio {
+    width: 100%;
+    margin: 12px 0;
+}
+
+/* FINAL LETTER */
+
+#finalScene {
+    min-height: 80vh;
+    padding: 65px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle,#50152d,#160a18 65%,#030204);
+}
+
+.letter-card {
+    max-width: 750px;
+    width: 100%;
+    padding: 40px 25px;
+    background: rgba(20,8,17,.85);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 35px #9b345a;
+    text-align: center;
+}
+
+.letter-card h2 {
+    color: var(--gold);
+    font-size: clamp(28px,6vw,45px);
+    margin-bottom: 20px;
+}
+
+#letterText {
+    color: #f0dce4;
+    font-size: 19px;
+    line-height: 2;
+    white-space: pre-wrap;
+    min-height: 130px;
+}
+
+/* ENDING CREDITS */
+
+#endingCredits {
+    min-height: 100vh;
+    background: black;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 30px;
+}
+
+#endingCredits h2 {
+    font-size: clamp(35px,8vw,65px);
+    margin: 20px;
+}
+
+#endingCredits p {
+    color: #d6bdc7;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 12;
+    pointer-events: none;
+    animation: floatUp 9s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:600px) {
+    .screen {
+        height: 48vh;
+    }
+}
+
+/* FULLSCREEN OVERRIDES MOBILE SIZE */
+
+#screen:fullscreen {
+    height: 100vh;
+    min-height: 100vh;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- OPENING CREDITS -->
+
+<section id="intro">
+    <div class="studio">A PRIVATE CINEMATIC PRESENTATION</div>
+
+    <h1 class="movie-title">HANI ❤️ YONI</h1>
+
+    <div class="movie-subtitle">
+        A STORY WRITTEN IN MEMORIES
+    </div>
+
+    <div class="credit-line">
+        ONE STORY • TWO HEARTS • COUNTLESS MEMORIES
+    </div>
+
+    <p style="margin-top:40px;color:#e9c5d0;line-height:1.8">
+        Some moments deserve more than a photograph.
+        They deserve their own movie.
+    </p>
+
+    <button onclick="beginMovie()" style="margin-top:30px">
+        BEGIN THE MOVIE
+    </button>
+</section>
+
+<!-- ENVELOPE -->
+
+<section id="envelopeScreen" class="hidden">
+    <h2>A Special Invitation</h2>
+    <p>A little story is waiting to be opened...</p>
+
+    <div class="envelope" id="envelope"
+         onclick="openEnvelope()"></div>
+
+    <p style="margin-top:35px">
+        Tap the envelope to enter the movie ❤️
+    </p>
+</section>
+
+<!-- MOVIE -->
+
+<main id="movie" class="hidden">
+[12/17/2026 3:20 PM] Ýòñì Ćřäžý: <h1 class="movie-heading">HANI ❤️ YONI</h1>
+
+    <p class="movie-description">
+        OUR STORY • OUR MEMORIES • OUR MOMENTS
+    </p>
+
+    <div class="screen-wrap">
+        <div class="screen" id="screen">
+            <p id="emptyMessage">
+                Your memories will appear here.
+            </p>
+        </div>
+    </div>
+
+    <p id="sceneCounter">SCENE 0 OF 0</p>
+
+    <div id="progressTrack">
+        <div id="progressBar"></div>
+    </div>
+
+    <div>
+        <button onclick="previousScene()">❮ Previous</button>
+        <button id="playButton" onclick="toggleMovie()">
+            ⏸ Pause movie
+        </button>
+        <button onclick="nextScene()">Next ❯</button>
+    </div>
+
+    <button onclick="toggleFullscreen()">⛶ Full screen</button>
+
+    <div class="music-box">
+        <h3>THE SOUNDTRACK 🎵</h3>
+
+        <p id="songTitle">No music found</p>
+
+        <audio id="audioPlayer" controls></audio>
+
+        <div>
+            <button onclick="previousSong()">❮ Previous song</button>
+            <button onclick="nextSong()">Next song ❯</button>
+        </div>
+
+        <p style="color:#c8aaba;font-size:12px;margin-top:12px">
+            If music does not start, press Play.
+        </p>
+    </div>
+
+    <section id="finalScene">
+        <div class="letter-card">
+            <h2>The Final Scene 💌</h2>
+
+            <p id="letterText">
+                A beautiful story is made of little moments...
+            </p>
+
+            <button onclick="revealLetter()">
+                Read the final letter
+            </button>
+
+            <br>
+
+            <button onclick="showCredits()">
+                Watch the ending credits
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<section id="endingCredits" class="hidden">
+    <p>A PRIVATE PRESENTATION</p>
+
+    <h2>HANI ❤️ YONI</h2>
+
+    <p>
+        A STORY OF MEMORIES<br>
+        A COLLECTION OF MOMENTS<br>
+        A MOVIE TO REMEMBER
+    </p>
+
+    <br>
+    <p>THE END</p>
+
+    <button onclick="restartMovie()">↻ Watch again</button>
+</section>
+
+<script type="application/json" id="memories-data">{{ memories | tojson | safe }}</script>
+<script type="application/json" id="songs-data">{{ songs | tojson | safe }}</script>
+<script>
+const memories = JSON.parse(document.getElementById("memories-data").textContent);
+const songs = JSON.parse(document.getElementById("songs-data").textContent);
+
+let sceneIndex = 0;
+let songIndex = 0;
+let moviePlaying = false;
+let sceneTimer = null;
+let letterTimer = null;
+
+const screen = document.getElementById("screen");
+const audioPlayer = document.getElementById("audioPlayer");
+
+/* OPENING */
+
+function beginMovie() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("envelopeScreen").classList.remove("hidden");
+}
+
+/* ENVELOPE AND AUTOMATIC START */
+
+function openEnvelope() {
+    const envelope = document.getElementById("envelope");
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("envelopeScreen").classList.add("hidden");
+        document.getElementById("movie").classList.remove("hidden");
+
+        window.scrollTo(0, 0);
+
+        moviePlaying = true;
+
+        document.getElementById("playButton").textContent =
+            "⏸ Pause movie";
+
+        showScene();
+
+        if (songs.length > 0) {
+            loadSong(0);
+            audioPlayer.play().catch(() => {
+                document.getElementById("songTitle").textContent =
+                    "Press Play to start music";
+            });
+        }
+    }, 800);
+}
+
+/* SHOW SCENES */
+
+function showScene() {
+    clearTimeout(sceneTimer);
+    screen.innerHTML = "";
+
+    if (memories.length === 0) {
+        screen.innerHTML =
+            "<p id='emptyMessage'>No photos or videos found. Add media to your folders.</p>";
+
+        document.getElementById("sceneCounter").textContent =
+            "NO SCENES AVAILABLE";
+
+        return;
+    }
+
+    const scene = memories[sceneIndex];
+    let media;
+
+    if (scene.type === "video") {
+        media = document.createElement("video");
+        media.controls = true;
+        media.playsInline = true;
+        media.autoplay = true;
+        media.className = "scene-media";
+
+        media.addEventListener("ended", () => {
+            if (moviePlaying) nextScene();
+        });
+        media.addEventListener("error", () => {
+            console.error("Could not play video:", scene.src);
+        });
+
+    } else {
+        media = document.createElement("img");
+        media.className = "scene-media";
+
+        media.addEventListener("error", () => {
+            console.error("Could not load image:", scene.src);
+        });
+    }
+
+    media.src = scene.src;
+    media.alt = scene.caption || "Movie memory";
+
+    screen.appendChild(media);
+
+    const caption = document.createElement("div");
+    caption.id = "sceneCaption";
+    caption.textContent = scene.caption || "";
+
+    screen.appendChild(caption);
+
+    document.getElementById("sceneCounter").textContent =
+        "SCENE " + (sceneIndex + 1) + " OF " + memories.length;
+
+    document.getElementById("progressBar").style.width =
+        ((sceneIndex + 1) / memories.length * 100) + "%";
+
+    if (moviePlaying && scene.type !== "video") {
+        sceneTimer = setTimeout(nextScene,6500);
+    }
+}
+
+function nextScene() {
+    if (memories.length === 0) return;
+
+    sceneIndex = (sceneIndex + 1) % memories.length;
+    showScene();
+}
+
+function previousScene() {
+    if (memories.length === 0) return;
+
+    sceneIndex =
+        (sceneIndex - 1 + memories.length) % memories.length;
+
+    showScene();
+}
+
+/* PAUSE AND PLAY */
+
+function toggleMovie() {
+    moviePlaying = !moviePlaying;
+
+    document.getElementById("playButton").textContent =
+        moviePlaying ? "⏸ Pause movie" : "▶ Play movie";
+
+    if (moviePlaying) {
+        showScene();
+
+        const video = screen.querySelector("video");
+        if (video) video.play().catch(() => {});
+    } else {
+        clearTimeout(sceneTimer);
+
+        const video = screen.querySelector("video");
+        if (video) video.pause();
+    }
+}
+
+/* MUSIC PLAYLIST */
+
+function loadSong(index) {
+    if (songs.length === 0) {
+        document.getElementById("songTitle").textContent =
+            "No songs found in the music folder.";
+        return;
+    }
+
+    songIndex = (index + songs.length) % songs.length;
+
+    audioPlayer.src = songs[songIndex].src;
+
+    document.getElementById("songTitle").textContent =
+        "NOW PLAYING: " + songs[songIndex].title;
+}
+
+function nextSong() {
+    if (songs.length === 0) return;
+
+    loadSong(songIndex + 1);
+    audioPlayer.play().catch(() => {});
+}
+
+function previousSong() {
+    if (songs.length === 0) return;
+
+    loadSong(songIndex - 1);
+    audioPlayer.play().catch(() => {});
+}
+
+audioPlayer.addEventListener("ended", nextSong);
+
+/* FULL SCREEN PHOTO OR VIDEO */
+
+function toggleFullscreen() {
+    const screen = document.getElementById("screen");
+
+    if (!document.fullscreenElement) {
+        if (screen.requestFullscreen) {
+            screen.requestFullscreen().catch(error => {
+                console.log("Fullscreen error:", error);
+            });
+        }
+    } else {
+        document.exitFullscreen().catch(error => {
+            console.log("Exit fullscreen error:", error);
+        });
+    }
+}
+
+/* FINAL LETTER */
+
+const finalMessage =
+    "Every memory tells a little story. " +
+    "Every picture brings back a moment worth remembering. " +
+    "Thank you for being part of this beautiful collection. " +
+    "May the next chapters bring many more wonderful memories. " +
+    "This is our story, and the movie is not over yet. ❤️";
+
+function revealLetter() {
+    clearInterval(letterTimer);
+
+    const letter = document.getElementById("letterText");
+    letter.textContent = "";
+
+    let position = 0;
+
+    letterTimer = setInterval(() => {
+        letter.textContent += finalMessage[position];
+        position++;
+
+        if (position >= finalMessage.length) {
+            clearInterval(letterTimer);
+        }
+    },45);
+}
+
+/* ENDING CREDITS */
+
+function showCredits() {
+    moviePlaying = false;
+    clearTimeout(sceneTimer);
+    audioPlayer.pause();
+
+    document.getElementById("movie").classList.add("hidden");
+    document.getElementById("endingCredits").classList.remove("hidden");
+
+    window.scrollTo(0,0);
+}
+
+/* RESTART */
+function restartMovie() {
+    clearTimeout(sceneTimer);
+    clearInterval(letterTimer);
+
+    moviePlaying = false;
+    sceneIndex = 0;
+
+    audioPlayer.pause();
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    document.getElementById("endingCredits").classList.add("hidden");
+    document.getElementById("movie").classList.add("hidden");
+    document.getElementById("intro").classList.remove("hidden");
+
+    document.getElementById("playButton").textContent =
+        "⏸ Pause movie";
+
+    document.getElementById("letterText").textContent =
+        "A beautiful story is made of little moments...";
+
+    window.scrollTo(0,0);
+}
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", event => {
+    if (document.getElementById("movie").classList.contains("hidden")) {
+        return;
+    }
+
+    if (event.key === "ArrowRight") nextScene();
+    if (event.key === "ArrowLeft") previousScene();
+
+    if (event.code === "Space" &&
+        event.target.tagName !== "BUTTON" &&
+        event.target.tagName !== "AUDIO") {
+        event.preventDefault();
+        toggleMovie();
+    }
+});
+
+/* FLOATING HEARTS AND ROSES */
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    const symbols = ["❤️","💕","💗","🌹","✨"];
+
+    heart.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(),11000);
+}
+
+setInterval(createHeart,1100);
+
+</script>
+
+</body>
+</html>
